@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大勛酒業 - 專業酒類經銷</title>
+    <style>
+        :root { --gold: #c5a059; --dark: #1a1a1a; --gray: #f8f8f8; --ig: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        body { font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; margin: 0; background: var(--gray); color: #333; }
+        
+        /* 年齡驗證彈窗 */
+        #age-gate { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.98); color:white; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:9999; text-align:center; padding: 20px; }
+        #age-gate button { background:var(--gold); color:white; border:none; padding:15px 40px; font-size:1.2em; border-radius:5px; cursor:pointer; margin-top:20px; font-weight:bold; }
+
+        header { background: white; padding: 30px 20px; text-align: center; border-bottom: 5px solid var(--dark); box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo { max-width: 200px; height: auto; margin-bottom: 15px; }
+        .ig-btn { display: inline-flex; align-items: center; background: var(--ig); color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 0.9em; margin-bottom: 10px; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .sticky-bar { position: sticky; top: 0; background: var(--gray); padding: 15px 0; z-index: 100; border-bottom: 1px solid #ddd; }
+        #searchInput { width: 100%; padding: 15px 25px; border: 2px solid var(--dark); border-radius: 30px; font-size: 1.1em; box-sizing: border-box; box-shadow: 0 4px 12px rgba(0,0,0,0.1); outline: none; }
+        
+        .tab-menu { display: flex; overflow-x: auto; gap: 10px; margin-bottom: 20px; padding-bottom: 10px; }
+        .tab { padding: 8px 20px; background: white; border: 1px solid #ddd; border-radius: 20px; cursor: pointer; white-space: nowrap; font-size: 0.9em; }
+        .tab.active { background: var(--dark); color: white; border-color: var(--dark); }
+
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: white; border-radius: 12px; padding: 20px; border: 1px solid #eee; display: flex; flex-direction: column; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .card .cat { font-size: 0.75em; color: var(--gold); font-weight: bold; margin-bottom: 5px; }
+        .card h3 { margin: 5px 0 10px 0; font-size: 1.05em; height: 2.8em; overflow: hidden; line-height: 1.4; }
+        .card .price { color: #d9534f; font-size: 1.5em; font-weight: bold; }
+        .card .promo { color: #28a745; font-size: 0.85em; font-weight: bold; margin-top: 5px; }
+        .btn-add { width: 100%; background: var(--dark); color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: auto; }
+        .btn-add:hover { background: var(--gold); }
+
+        #order-form { background: white; margin-top: 50px; padding: 30px; border-radius: 15px; border: 2px solid var(--gold); }
+        .cart-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 0.9em; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        input { padding: 12px; border: 1px solid #ccc; border-radius: 6px; width: 100%; box-sizing: border-box; }
+        .submit-btn { background: #28a745; color: white; font-size: 1.3em; border: none; padding: 20px; width: 100%; cursor: pointer; border-radius: 8px; font-weight: bold; margin-top: 20px; }
+
+        .law-banner { background: #000; color: white; padding: 20px; text-align: center; font-weight: bold; font-size: 1.8em; letter-spacing: 5px; }
+        footer { background: #222; color: #888; padding: 30px; text-align: center; font-size: 0.8em; }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } .law-banner { font-size: 1.1em; letter-spacing: 2px; } }
+    </style>
+</head>
+<body>
+
+<div id="age-gate">
+    <img src="daxunlogo.png" style="max-width:150px; margin-bottom:20px;">
+    <h1>歡迎來到大勛酒業</h1>
+    <p>依法令規定，您必須年滿 18 歲方可進入</p>
+    <button onclick="document.getElementById('age-gate').style.display='none'">我已滿 18 歲，進入網站</button>
+</div>
+
+<header>
+    <img src="daxunlogo.png" alt="大勛酒業 Logo" class="logo"><br>
+    <a href="https://www.instagram.com/winefox.tw?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="ig-btn">追蹤 IG @winefox.tw</a>
+    <div style="font-size: 0.9em; color: #666; margin-top:10px;">高雄市專業酒類經銷 | 業務阿嘉 0912-113-983</div>
+</header>
+
+<div class="container">
+    <div class="sticky-bar">
+        <input type="text" id="searchInput" placeholder="搜尋品名 (如：百富、獺祭、紅酒)..." onkeyup="render()">
+    </div>
+
+    <div class="tab-menu" id="tabMenu">
+        <div class="tab active" onclick="setTab('All')">全部商品</div>
+        <div class="tab" onclick="setTab('威士忌')">威士忌</div>
+        <div class="tab" onclick="setTab('葡萄酒')">葡萄酒/香檳</div>
+        <div class="tab" onclick="setTab('清酒')">清酒/梅酒</div>
+        <div class="tab" onclick="setTab('水/啤酒')">軟水/啤酒</div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div id="order-form">
+        <h2>🛒 我的詢價清單</h2>
+        <div id="cartDisplay" style="color:#888; margin-bottom:20px;">清單目前是空的...</div>
+        <form id="mainForm">
+            <div class="form-row">
+                <input type="text" id="name" placeholder="店家/消費者名稱 *" required>
+                <input type="tel" id="phone" placeholder="連絡電話 *" required>
+            </div>
+            <div class="form-row">
+                <input type="text" id="tax" placeholder="統一編號 (選填)">
+                <input type="text" id="addr" placeholder="送貨地址 *" required>
+            </div>
+            <button type="submit" class="submit-btn">📲 送出訂單 (LINE 跳轉)</button>
+        </form>
+    </div>
+</div>
+
+<div class="law-banner">禁止酒駕 ‧ 飲酒過量有害健康 ‧ 未滿18歲禁止飲酒</div>
+<footer>
+    <p>© 2025 大勛酒業有限公司 | 高雄市新興區 | 報價日期 1150203<br>價格僅供參考，請以業務最終確認為準。</p>
+</footer>
+
+<script>
+// --- 已校正之完整資料庫 ---
+const products = [
+    // 大勛報價單校正
+    {c:"水/啤酒", n:"Evian 1L 12入/箱 (寶特瓶)", p:685, m:"8送1"},
+    {c:"水/啤酒", n:"Evian 0.5L 24入/箱 (寶特瓶)", p:960, m:"8送1"},
+    {c:"水/啤酒", n:"Evian 750ml (玻璃瓶) 12入", p:975, m:"5送1"},
+    {c:"水/啤酒", n:"海尼根 瓶裝 330ml", p:950, m:"一箱24瓶"},
+    {c:"水/啤酒", n:"1664白啤酒", p:1600, m:"一箱24瓶"},
+    {c:"清酒", n:"獺祭45 純米大吟釀 720ml", p:990},
+    {c:"清酒", n:"獺祭二割三分 純米大吟釀 720ml", p:2250},
+    {c:"清酒", n:"月桂冠新月清酒 2000ml (黑包)", p:510},
+    {c:"威士忌", n:"百富12年雙桶 700ml", p:1300},
+    {c:"威士忌", n:"格蘭利威12年 700ml", p:780},
+    {c:"威士忌", n:"蘇格登12y雪莉桶 700ml", p:1250},
+    {c:"威士忌", n:"約翰走路 藍牌 750ml", p:3880},
+    {c:"威士忌", n:"傑克丹尼爾 Jack Daniel's 700ml", p:545},
+    {c:"威士忌", n:"三隻猴子 Monkey Shoulder 700ml", p:590},
+    {c:"威士忌", n:"金賓波本(黑) 700ml", p:550},
+    // 葡萄酒品種清單校正 (精選熱銷)
+    {c:"葡萄酒", n:"路易菲利普沛拉卡本內蘇維濃紅酒 187ml", p:113},
+    {c:"
